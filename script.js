@@ -62,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const listEl = document.createElement("ul");
       listEl.className = "summary-list";
 
-      // J4: Loop building output list items
       for (const row of summaryRows) {
         const itemEl = document.createElement("li");
         itemEl.className = "summary-item";
@@ -100,10 +99,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       billField.classList.remove("input-error");
 
-      // J2: Arithmetic operators (*, +, /)
       const totals = computeSplitTotals(billValue, tipValue, peopleValue, isRounded);
 
-      // J3: Second condition based on <select> tip choice
       let serviceNote = "Standard tip selected.";
       if (tipValue >= 20) {
         serviceNote = "Generous 20% tip applied.";
