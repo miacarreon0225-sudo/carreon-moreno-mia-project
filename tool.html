@@ -75,33 +75,17 @@
                 </div>
 
                 <div class="field-group">
-                    <label for="round-up">Round Up Option</label>
-                    <label class="round-toggle">
+                    <div class="round-toggle">
                         <input type="checkbox" id="round-up">
-                        <span>Round up total to nearest whole dollar</span>
-                    </label>
+                        <label for="round-up">Round up total to nearest whole dollar</label>
+                    </div>
                 </div>
 
                 <button type="button" id="calculate-btn" class="calculate-btn">Calculate</button>
 
-                <div class="receipt-box">
-                    <div class="receipt-line">
-                        <span>Tip Amount</span>
-                        <strong id="tip-display">$0.00</strong>
-                    </div>
-                    <div class="receipt-line">
-                        <span>Total Bill</span>
-                        <strong id="total-display">$0.00</strong>
-                    </div>
-                    <div class="receipt-divider"></div>
-                    <div class="receipt-line highlight">
-                        <div>
-                            <span>Each Person Pays</span>
-                            <small id="per-person-tip">Includes $0.00 tip</small>
-                        </div>
-                        <strong id="per-person-display">$0.00</strong>
-                    </div>
-                </div>
+                <div id="error-message" class="error-box" aria-live="polite"></div>
+
+                <div id="results-output" class="receipt-box"></div>
 
                 <button type="button" id="reset-calc" class="reset-btn">Clear Receipt</button>
 
@@ -109,7 +93,6 @@
                     <img src="images/food.jpg" alt="Friends sharing a meal on campus" class="tool-image">
                     <figcaption>Split group meals evenly with <code>Calculate</code>.</figcaption>
                 </figure>
-
             </div>
         </section>
     </main>
