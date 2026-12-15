@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/menu-icon.jpg" type="image/x-icon">
+    <script src="script.js" defer></script>
+    <title>Campus Cuisine - Dining Guide</title>
+</head>
+<body>
+    <header class="site-banner">
+        <div class="top-bar">
+            <button type="button" class="menu-toggle" aria-label="Open navigation">
+                <img src="images/menu-icon.jpg" alt="Campus Cuisine menu button icon">
+            </button>
+            <h1 class="cover">Campus Cuisine</h1>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay"></div>
+
+    <nav class="sidebar" aria-label="Main Navigation">
+        <div class="sidebar-header">
+            <img src="images/menu-icon.jpg" alt="Campus Cuisine logo">
+            <h2>Campus Cuisine</h2>
+            <button type="button" class="close-btn" aria-label="Close navigation">&times;</button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="index.html">Dining Guide Home</a></li>
+            <li><a href="tool.html">Bill and Tip Calculator</a></li>
+            <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics" target="_blank" rel="noopener noreferrer">USDA Safe Food Guide</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-content">
+        <div class="dining-column">
+            <p>
+                Find quick campus-friendly spots with your friends, then open the
+                <a href="tool.html">Bill and Tip Calculator</a> when the check arrives.
+                <em>Availability and menu items can vary by campus location.</em>
+            </p>
+
+            <h2 class="category-heading">Fast Food Options</h2>
+            <ul class="restaurant-list">
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>Chipotle</summary>
+                        <div class="restaurant-details">
+                            <img src="images/Plant_Powered.jpg" alt="Chipotle plant-based bowl and ingredients" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Build-your-own bowls and burritos with <strong>plant-based</strong> chorizo, sofritas, beans, guacamole, and fajita veggies.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>Subway</summary>
+                        <div class="restaurant-details">
+                            <img src="images/Subway.jpg" alt="Subway sandwich with fresh vegetables" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Customize your sandwich with fresh vegetables and protein-filled options depending on location.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>Starbucks</summary>
+                        <div class="restaurant-details">
+                            <img src="images/Starbucks.jpg" alt="Starbucks drinks and snacks" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Great spot for coffee, drinks, oatmeal, and quick snacks between classes.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>Chick-fil-A</summary>
+                        <div class="restaurant-details">
+                            <img src="images/Chick_fil_A.jpg" alt="Chick-fil-A meal items" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Popular for quick group stops, sides, yummy items like waffle fries and chicken sandwiches.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>McDonald's</summary>
+                        <div class="restaurant-details">
+                            <img src="images/McDonalds.jpg" alt="McDonald's menu items" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Budget-friendly fries, hash browns, and drinks that are fast when you are on the go.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+            </ul>
+
+            <h2 class="category-heading">Casual Dining Options</h2>
+            <ul class="restaurant-list">
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>Olive Garden</summary>
+                        <div class="restaurant-details">
+                            <img src="images/garden.jpg" alt="Olive Garden pasta dish" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Pasta, breadsticks, and salad options suited for sit-down group meals.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>Red Lobster</summary>
+                        <div class="restaurant-details">
+                            <img src="images/lobster.jpg" alt="Red Lobster dining platter" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Sit-down dining option with sides and plant-forward choices.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+                <li>
+                    <details class="restaurant-dropdown">
+                        <summary>The Cheesecake Factory</summary>
+                        <div class="restaurant-details">
+                            <img src="images/cheescak.jpg" alt="The Cheesecake Factory dish and dessert" class="restaurant-image">
+                            <p class="restaurant-desc">
+                                Large menu with vegetarian plates, shareable sides, and desserts.
+                            </p>
+                        </div>
+                    </details>
+                </li>
+            </ul>
+
+            <section class="media-section" aria-label="Campus Audio Note">
+                <h3>Audio Test!</h3>
+                <p> P.S for the Audio, I used UTAU. It states "Hello, I am Mia, I made a robot speak for me haha"... It is a Japanese robot hence a choppy sentence.</p>
+                <p>
+                    Use <abbr title="Gratuity">tip</abbr> percentages like <code>15%</code> or <code>18%</code> in our
+                    <a href="tool.html">Bill and Tip Calculator</a> after eating out.
+                </p>
+                <audio controls>
+                    
+                    <source src="audio/web-design-audio.mp3" type="audio/mpeg">
+                </audio>
+            </section>
+        </div>
+
+        <aside class="showcase-column" aria-label="Featured Food">
+            <figure class="featured-figure">
+                <div class="food-collage">
+                    <img src="images/food.jpg" alt="Featured campus meal bowl" class="food-image">
+                    <img src="images/food2.jpg" alt="Colorful side dishes for sharing" class="food-image2">
+                    <img src="images/fish.png" alt="Illustrated fish emblem for dining guide" class="food-image3">
+                </div>
+                <figcaption>Sample campus meal picks and dining graphics.</figcaption>
+            </figure>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Campus Cuisine &bull; Updated <time datetime="2026-12-15">December 15, 2026</time> &bull;
+            <a href="tool.html">Open Bill and Tip Calculator</a>
+        </p>
+    </footer>
+</body>
+</html>

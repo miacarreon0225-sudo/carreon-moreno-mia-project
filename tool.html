@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/menu-icon.jpg" type="image/x-icon">
+    <script src="script.js" defer></script>
+    <title>Campus Cuisine - Bill and Tip Calculator</title>
+</head>
+<body>
+    <header class="site-banner">
+        <div class="top-bar">
+            <button type="button" class="menu-toggle" aria-label="Open navigation">
+                <img src="images/menu-icon.jpg" alt="Campus Cuisine menu button icon">
+            </button>
+            <h1 class="cover">Campus Cuisine</h1>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay"></div>
+
+    <nav class="sidebar" aria-label="Main Navigation">
+        <div class="sidebar-header">
+            <img src="images/menu-icon.jpg" alt="Campus Cuisine logo">
+            <h2>Campus Cuisine</h2>
+            <button type="button" class="close-btn" aria-label="Close navigation">&times;</button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="index.html">Dining Guide Home</a></li>
+            <li><a href="tool.html">Bill and Tip Calculator</a></li>
+            <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics" target="_blank" rel="noopener noreferrer">USDA Safe Food Guide</a></li>
+        </ul>
+    </nav>
+
+    <main class="calculator-wrapper">
+        <section class="calc-card" aria-label="Bill and Tip Calculator">
+            <div class="calc-banner">
+                <span class="calc-badge">SPLIT &amp; TIP</span>
+                <h2>Bill Calculator</h2>
+                <p>
+                    Enter your subtotal, pick a <abbr title="Gratuity">tip</abbr> rate, and click <strong>Calculate</strong>.
+                </p>
+            </div>
+
+            <div class="calc-body">
+                <div class="field-group">
+                    <label for="bill-amount">Bill Subtotal ($)</label>
+                    <div class="currency-input">
+                        <span>$</span>
+                        <input type="number" id="bill-amount" placeholder="0.00" min="0" step="0.01" inputmode="decimal">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="tip-percent">Tip Percentage</label>
+                    <select id="tip-percent" class="tip-select">
+                        <option value="10">10% Standard</option>
+                        <option value="15">15% Good Service</option>
+                        <option value="18" selected>18% Group Default</option>
+                        <option value="20">20% Great Service</option>
+                    </select>
+                </div>
+
+                <div class="field-group split-row">
+                    <div>
+                        <label for="people-count">Split Between</label>
+                        <small class="hint">Number of friends</small>
+                    </div>
+                    <div class="stepper">
+                        <button type="button" id="decrease-people" aria-label="Decrease people">&minus;</button>
+                        <span id="people-count">1</span>
+                        <button type="button" id="increase-people" aria-label="Increase people">+</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="round-up">Round Up Option</label>
+                    <label class="round-toggle">
+                        <input type="checkbox" id="round-up">
+                        <span>Round up total to nearest whole dollar</span>
+                    </label>
+                </div>
+
+                <button type="button" id="calculate-btn" class="calculate-btn">Calculate</button>
+
+                <div class="receipt-box">
+                    <div class="receipt-line">
+                        <span>Tip Amount</span>
+                        <strong id="tip-display">$0.00</strong>
+                    </div>
+                    <div class="receipt-line">
+                        <span>Total Bill</span>
+                        <strong id="total-display">$0.00</strong>
+                    </div>
+                    <div class="receipt-divider"></div>
+                    <div class="receipt-line highlight">
+                        <div>
+                            <span>Each Person Pays</span>
+                            <small id="per-person-tip">Includes $0.00 tip</small>
+                        </div>
+                        <strong id="per-person-display">$0.00</strong>
+                    </div>
+                </div>
+
+                <button type="button" id="reset-calc" class="reset-btn">Clear Receipt</button>
+
+                <figure class="tool-figure">
+                    <img src="images/food.jpg" alt="Friends sharing a meal on campus" class="tool-image">
+                    <figcaption>Split group meals evenly with <code>Calculate</code>.</figcaption>
+                </figure>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Campus Cuisine &bull; Updated <time datetime="2026-12-15">December 15, 2026</time> &bull;
+            <a href="index.html">Back to Dining Guide</a>
+        </p>
+    </footer>
+</body>
+</html>
