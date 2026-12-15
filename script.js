@@ -24,78 +24,143 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeSidebar();
   });
 
-  // Bill & Tip Calculator 
-  const billInput = document.getElementById("bill-amount");
-  const tipSelect = document.getElementById("tip-percent");
-  const calculateBtn = document.getElementById("calculate-btn");
+  const formatCurrency = (amount) => `$${amount.toFixed(2)}`;
 
-  if (billInput && tipSelect && calculateBtn) {
+  const computeSplitTotals = (billAmount, tipPercent, peopleCount, roundUpTotal) => {
+    let tipAmount = billAmount * (tipPercent / 100);
+    let totalBill = billAmount + tipAmount;
+
+    if (roundUpTotal) {
+      totalBill = Math.ceil(totalBill);
+      tipAmount = totalBill - billAmount;
+    }
+
+    const perPersonAmount = totalBill / peopleCount;
+    return {
+      tipAmount,
+      totalBill,
+      perPersonAmount
+    };
+  };
+
+  const calculateBtn = document.getElementById("calculate-btn");
+  if (calculateBtn) {
     const peopleCountEl = document.getElementById("people-count");
     const decreaseBtn = document.getElementById("decrease-people");
     const increaseBtn = document.getElementById("increase-people");
     const roundUpCheckbox = document.getElementById("round-up");
     const resetBtn = document.getElementById("reset-calc");
+    const errorBox = document.getElementById("error-message");
+    const resultsContainer = document.getElementById("results-output");
 
-    const tipDisplay = document.getElementById("tip-display");
-    const totalDisplay = document.getElementById("total-display");
-    const perPersonDisplay = document.getElementById("per-person-display");
-    const perPersonTip = document.getElementById("per-person-tip");
+    let peopleCount = 1;
 
-    let people = 1;
+    const renderSummaryList = (summaryRows) => {
+      if (!resultsContainer) return;
+      resultsContainer.textContent = "";
 
-    const formatMoney = (num) => `$${num.toFixed(2)}`;
+      const listEl = document.createElement("ul");
+      listEl.className = "summary-list";
 
-    const calculate = () => {
-      const bill = Math.max(0, parseFloat(billInput.value) || 0);
-      const selectedTip = Math.max(0, parseFloat(tipSelect.value) || 0);
-      let tipAmount = bill * (selectedTip / 100);
-      let total = bill + tipAmount;
-
-      if (roundUpCheckbox && roundUpCheckbox.checked && total > 0) {
-        total = Math.ceil(total);
-        tipAmount = total - bill;
+      // J4: Loop building output list items
+      for (const row of summaryRows) {
+        const itemEl = document.createElement("li");
+        itemEl.className = "summary-item";
+        itemEl.textContent = `${row.label}: ${row.value}`;
+        listEl.appendChild(itemEl);
       }
 
-      const perPerson = total / people;
-      const tipPerPerson = tipAmount / people;
-
-      tipDisplay.textContent = formatMoney(tipAmount);
-      totalDisplay.textContent = formatMoney(total);
-      perPersonDisplay.textContent = formatMoney(perPerson);
-      perPersonTip.textContent = `Includes ${formatMoney(tipPerPerson)} tip`;
+      resultsContainer.appendChild(listEl);
     };
 
-    calculateBtn.addEventListener("click", calculate);
-    tipSelect.addEventListener("change", calculate);
-    billInput.addEventListener("input", calculate);
-    if (roundUpCheckbox) roundUpCheckbox.addEventListener("change", calculate);
+    calculateBtn.addEventListener("click", () => {
+      const billField = document.getElementById("bill-amount");
+      const tipField = document.getElementById("tip-percent");
+      if (!billField || !tipField) return;
 
-    if (decreaseBtn) {
+      const rawBillText = billField.value.trim();
+      const billValue = Number(billField.value);
+      const tipValue = Number(tipField.value);
+      const peopleValue = Number(peopleCountEl ? peopleCountEl.textContent : peopleCount);
+      const isRounded = Boolean(roundUpCheckbox && roundUpCheckbox.checked);
+
+      if (rawBillText === "" || Number.isNaN(billValue) || billValue <= 0 || Number.isNaN(tipValue)) {
+        if (errorBox) {
+          errorBox.textContent = "Please enter a valid bill subtotal greater than $0.00.";
+        }
+        billField.classList.add("input-error");
+        if (resultsContainer) {
+          resultsContainer.textContent = "";
+        }
+        return;
+      }
+
+      if (errorBox) {
+        errorBox.textContent = "";
+      }
+      billField.classList.remove("input-error");
+
+      // J2: Arithmetic operators (*, +, /)
+      const totals = computeSplitTotals(billValue, tipValue, peopleValue, isRounded);
+
+      // J3: Second condition based on <select> tip choice
+      let serviceNote = "Standard tip selected.";
+      if (tipValue >= 20) {
+        serviceNote = "Generous 20% tip applied.";
+      } else if (tipValue === 10) {
+        serviceNote = "Budget 10% tip applied.";
+      }
+
+      const rows = [
+        { label: "Tip Amount", value: formatCurrency(totals.tipAmount) },
+        { label: "Total Bill", value: formatCurrency(totals.totalBill) },
+        { label: "Each Person Pays", value: formatCurrency(totals.perPersonAmount) },
+        { label: "Tip Note", value: serviceNote }
+      ];
+
+      renderSummaryList(rows);
+    });
+
+    if (decreaseBtn && peopleCountEl) {
       decreaseBtn.addEventListener("click", () => {
-        if (people > 1) {
-          people--;
-          peopleCountEl.textContent = people;
-          calculate();
+        if (peopleCount > 1) {
+          peopleCount -= 1;
+          peopleCountEl.textContent = String(peopleCount);
         }
       });
     }
 
-    if (increaseBtn) {
+    if (increaseBtn && peopleCountEl) {
       increaseBtn.addEventListener("click", () => {
-        people++;
-        peopleCountEl.textContent = people;
-        calculate();
+        peopleCount += 1;
+        peopleCountEl.textContent = String(peopleCount);
       });
     }
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        billInput.value = "";
-        tipSelect.value = "18";
-        if (roundUpCheckbox) roundUpCheckbox.checked = false;
-        people = 1;
-        peopleCountEl.textContent = "1";
-        calculate();
+        const billField = document.getElementById("bill-amount");
+        const tipField = document.getElementById("tip-percent");
+        if (billField) {
+          billField.value = "";
+          billField.classList.remove("input-error");
+        }
+        if (tipField) {
+          tipField.value = "18";
+        }
+        if (roundUpCheckbox) {
+          roundUpCheckbox.checked = false;
+        }
+        peopleCount = 1;
+        if (peopleCountEl) {
+          peopleCountEl.textContent = "1";
+        }
+        if (errorBox) {
+          errorBox.textContent = "";
+        }
+        if (resultsContainer) {
+          resultsContainer.textContent = "";
+        }
       });
     }
   }
