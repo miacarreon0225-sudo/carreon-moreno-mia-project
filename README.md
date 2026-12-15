@@ -1,8 +1,8 @@
-# carreon-moreno-mia-project
+ carreon-moreno-mia-project
 
 COMPSCI-120 Final Project — Campus Food Guide, a dining guide highlighting nearby restaurant options with brief descriptions and a bill-and-tip splitting calculator.
 
-- **Live Site:** https://miacarreon0225-sudo.github.io/carreon-moreno-mia-project/index.html
+- Live Site: https://miacarreon0225-sudo.github.io/carreon-moreno-mia-project/index.html
 - How to Use the Tool: Open the side menu to go to the calculator, enter the bill subtotal, choose a tip percentage and number of people, and click Calculate to see the tip, total bill, and each person's even split.
 
  Requirement Checklist
@@ -28,15 +28,15 @@ HTML (H1–H8)
 
  JavaScript (J1–J5)
 - J1: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L4)
-- J2: Forgot
-- J3: Also Forgot since input only allows numerical values
-- J4: No loops
-- J5: Will work on this section tomorrow
+- J2: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L82-L87)
+- J3: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L87-L104)
+- J4: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L65-L70)
+- J5: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L138) and (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L38-L44) and (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L90-L94)
 
  DOM Scripting (D1–D4)
 - D1: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L21) and (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L28) and (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L2)
-- D2: Will do tomorrow
-- D3: Will work on tomorrow
+- D2: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L62-L69)
+- D3: (https://github.com/miacarreon0225-sudo/carreon-moreno-mia-project/blob/main/script.js#L86-L94)
 - D4: passed
 
  Credits
