@@ -41,7 +41,7 @@ HTML (H1–H8)
 
  Credits
 - Restaurant Images: Sourced from each restaurant's official website (Chipotle, Subway, Starbucks, Chick-fil-A, McDonald's, Olive Garden, Red Lobster, and The Cheesecake Factory).
-- Menu Icon: Shutterstock — https://www.shutterstock.com/image-vector/food-icon-cafe-logo-dishes-restaurant-781611487
+- Menu Icon: Shutterstock, https://www.shutterstock.com/image-vector/food-icon-cafe-logo-dishes-restaurant-781611487
 - Audio: Created by me using UTAU and the free Teto voicebank.
 - AI Assistance: Used Gemini (https://gemini.google.com/) for help with the bill-and-tip percentage math, layout troubleshooting, and code organization.
 
