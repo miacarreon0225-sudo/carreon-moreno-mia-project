@@ -1,4 +1,10 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
+img {
+    max-width: 100%;
+}
 
 body {
     background-color: #ffbed0;
@@ -63,7 +69,8 @@ a {
     cursor: pointer;
 }
 
-.menu-toggle:hover {
+.menu-toggle:hover,
+.menu-toggle:focus {
     background-color: #ffaec5;
 }
 
@@ -152,12 +159,12 @@ a {
     transition: transform 0.15s ease, color 0.15s ease;
 }
 
-.sidebar-links a:hover {
+.sidebar-links a:hover,
+.sidebar-links a:focus {
     color: #d81d52;
     transform: translateX(4px);
 }
 
-/* Main Content Layout (Lists Left, Collage Right on Desktop) */
 .page-content {
     max-width: 1120px;
     margin: 0 auto;
@@ -279,6 +286,38 @@ a {
     height: 170px;
     width: auto;
     padding: 4px;
+}
+
+.featured-figure,
+.tool-figure {
+    margin: 0;
+}
+
+.tool-image {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    display: block;
+    margin: 0 auto 8px;
+    border-radius: 12px;
+    border: 3px solid #eb728d;
+}
+
+figcaption {
+    font-size: 0.85em;
+    color: #831843;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.media-section {
+    margin-top: 20px;
+}
+
+.media-section audio {
+    width: 100%;
+    max-width: 340px;
+    margin-top: 8px;
 }
 
 @media (max-width: 820px) {
@@ -408,32 +447,27 @@ a {
     background: transparent;
 }
 
-.tip-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+.currency-input input.input-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-radius: 6px;
+    padding: 2px 6px;
 }
 
-.tip-btn {
+.tip-select {
+    width: 100%;
     background: #ffbfd2;
-    color: #9d174d;
+    color: #831843;
     border: 2px solid #eb728d;
-    border-radius: 10px;
-    padding: 10px;
+    border-radius: 12px;
+    padding: 10px 12px;
     font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.tip-btn:hover {
-    transform: translateY(-2px);
-    background: #ffc7d8;
-}
-
-.tip-btn.active {
-    background: #ef4d8e;
-    color: #ffffff;
+.tip-select:focus {
+    outline: none;
     border-color: #c1476c;
 }
 
@@ -475,7 +509,8 @@ a {
     line-height: 1;
 }
 
-.stepper button:hover {
+.stepper button:hover,
+.stepper button:focus {
     background: #ef4d8e;
 }
 
@@ -503,6 +538,30 @@ a {
     height: 16px;
 }
 
+.calculate-btn {
+    background: #ef4d8e;
+    color: #ffffff;
+    border: 2px solid #c1476c;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.calculate-btn:hover,
+.calculate-btn:focus {
+    background: #d83879;
+    transform: translateY(-1px);
+}
+
+.error-box {
+    color: #991b1b;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
 .receipt-box {
     background: #ffbfd2;
     border: 2px solid #eb728d;
@@ -513,39 +572,19 @@ a {
     gap: 10px;
 }
 
-.receipt-line {
+.summary-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #4b5563;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.summary-item {
+    color: #831843;
+    font-weight: 700;
     font-size: 0.95rem;
-}
-
-.receipt-line strong {
-    color: #1f2937;
-    font-size: 1.05rem;
-}
-
-.receipt-divider {
-    border-top: 2px dashed #f9a8d4;
-    margin: 4px 0;
-}
-
-.receipt-line.highlight span {
-    display: block;
-    font-weight: 800;
-    color: #9d174d;
-    font-size: 1rem;
-}
-
-.receipt-line.highlight small {
-    color: #6b7280;
-    font-size: 0.78rem;
-}
-
-.receipt-line.highlight strong {
-    font-size: 1.65rem;
-    color: #ef4d8e;
 }
 
 .reset-btn {
@@ -560,9 +599,23 @@ a {
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.reset-btn:hover {
+.reset-btn:hover,
+.reset-btn:focus {
     background: #c1476c;
     color: #ffffff;
+}
+
+.site-footer {
+    border-top: 2px solid #eb728d;
+    padding: 16px 20px;
+    text-align: center;
+    background: #ffc8da;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #831843;
 }
 
 @keyframes ZoomIn {
